@@ -93,7 +93,7 @@
 
 **Config WBF**: weights=[0.90, 0.91], iou_thr=0.2, skip_box_thr=0.05
 
-**Comparación con Behrendt (ganador NODE21)**: CM=94.47% (nuestro) vs CM=83.90% (Behrendt). Nuestro ensemble de 2 modelos supera su ensemble de 21 modelos, aunque los test sets son diferentes.
+**Comparación con Behrendt (ganador NODE21)**: CM=94.47% (nuestro, fold propio de validación no ciego) frente a CM=83.90% (Behrendt, test oficial oculto). **Los test sets son distintos y las cifras no son comparables: no puede afirmarse que nuestro ensemble de 2 modelos supere al suyo de 21.** Lo que sí se sostiene es la diferencia de coste: 2 modelos y 81 ms frente a 21 modelos y ~1,2 s.
 
 ### 1.6 Ranking final definitivo (scores honestos, sin leakage)
 
@@ -752,7 +752,7 @@ MySQL (resultados)              Spark Worker (GPU nativo, sin Docker)
 | Tarea | Estado | Prioridad | Notas |
 |-------|--------|-----------|-------|
 | Paper comparativo: FRCNN vs YOLOv8 vs YOLO26 vs Ensemble | ⏳ Pendiente | Alta | Resultados ya disponibles |
-| Ablation: pretraining (VinDr vs COCO vs ImageNet vs scratch) | ⏳ Pendiente | Alta | VinDr ya demostrado superior |
+| Ablation: pretraining (VinDr vs COCO vs ImageNet vs scratch) | ⏳ Pendiente | Alta | La ablación controlada **no** confirma la ventaja de VinDr: CM VinDr − COCO = +0,004 (IC 95 % −0,004 a +0,014) |
 | Ablation: data leakage (con vs sin) | ✅ Ya hecho | — | +6.7 puntos, documentado |
 | Ablation: augmentación (offline vs online) | ⏳ Pendiente | Media | |
 | Ablation: score_thresh impact (0.5 vs 0.005) | ✅ Ya hecho | — | FRCNN v1 (0.45) vs v2 (0.85) |

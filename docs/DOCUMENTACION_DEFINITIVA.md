@@ -46,7 +46,7 @@ Sistema end-to-end de detección automática de nódulos pulmonares en radiograf
 - **NODE21 Score: 0.9391** (Ensemble WBF, scores honestos sin data leakage)
 - **Inferencia: 81ms/imagen** en GPU
 - **Latencia end-to-end: ~2-3 segundos** (incluyendo upload, red, inferencia, resultado)
-- Supera al ganador oficial NODE21 (Behrendt et al., CM=83.90%) con CM=94.47%
+- CM=94.47%. No se puede afirmar que supere al ganador del NODE21: su 83,90 % es del test oficial oculto y nuestra cifra es de un fold propio de validación (no ciego), así que no son comparables directamente.
 
 ### Stack tecnológico
 | Capa | Tecnología |
@@ -100,7 +100,7 @@ Sistema end-to-end de detección automática de nódulos pulmonares en radiograf
 
 2. **Score threshold crítico**: El threshold por defecto de Faster R-CNN (0.5) filtraba la mayoría de predicciones. Bajarlo a 0.005 mejoró NODE21 de 0.4546 a 0.8544.
 
-3. **VinDr pretraining esencial**: Preentrenar el backbone en dominio radiológico (VinDr-CXR, 14 patologías) es el factor más determinante del rendimiento.
+3. **VinDr pretraining (afirmación retirada)**: se creyó que preentrenar el backbone en VinDr-CXR era el factor más determinante del rendimiento. La ablación limpia posterior (split propio, 3 semillas por condición, test no usado para elegir) no lo sostiene: VinDr − COCO en CM = +0,004 (IC 95 % −0,004 a +0,014), indistinguible de cero; ImageNet no queda peor; VinDr solo mejora algo la sensibilidad a 0,25 FP/imagen (+0,031).
 
 4. **WBF > individual**: El ensemble gana +2.6 NODE21 y +5.3 puntos de sensibilidad a 0.25 FP/img vs el mejor modelo individual.
 
@@ -113,6 +113,8 @@ Sistema end-to-end de detección automática de nódulos pulmonares en radiograf
 | CM | **94.47%** | 83.90% |
 | Modelos | 2 | 21 (5 arquitecturas × 5 folds) |
 | Inferencia | 81ms | ~1.2s |
+
+> **Aviso de comparabilidad.** Las dos columnas **no son comparables**: nuestras cifras proceden de un fold propio de validación, no ciego (el *checkpoint*, el umbral y los pesos del WBF se eligieron en ese mismo fold), mientras que las de Behrendt et al. son del test oficial oculto del reto. **No puede afirmarse que este sistema supere al ganador del NODE21.** La comparación de número de modelos y de latencia sí es válida.
 
 ---
 

@@ -82,7 +82,7 @@ python spark/scripts/ensemble_wbf.py \
 **Problemas habituales:**
 
 - *VRAM insuficiente:* reducir `batch_size` y aumentar `gradient_accumulation_steps`. Faster R-CNN con `batch=4` y `imgsz=1024` requiere ~ 14 GB; YOLOv8s con `batch=16` requiere ~ 10 GB.
-- *Pesos VinDr no disponibles:* el preentrenamiento sobre VinDr-CXR es el factor más determinante. Sin acceso a PhysioNet/VinDr, entrenar desde ImageNet pierde ~ 5 puntos NODE21.
+- *Pesos VinDr no disponibles:* la ablación controlada no confirma que el preentrenamiento sobre VinDr-CXR sea determinante (CM VinDr − COCO = +0,004; IC 95 % −0,004 a +0,014). Entrenar desde ImageNet es una alternativa válida; la pérdida de ~5 puntos NODE21 que se citaba antes proviene de una comparación sin receta ni *split* equiparados.
 - *No reproducción exacta de las cifras:* el seeding (`torch.manual_seed`, `numpy.random.seed`, `random.seed`) y el `cudnn.deterministic = True` están en los scripts, pero pequeñas diferencias entre versiones de PyTorch o CUDA pueden causar variaciones de ± 0.5 puntos NODE21.
 
 ---

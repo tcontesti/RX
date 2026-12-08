@@ -232,7 +232,7 @@
       </div>
     </div>
     <div class="mt-12 text-xs text-ink-500 leading-relaxed max-w-3xl">
-      Resultados sobre el split público de NODE21 con protocolo anti-data-leakage. La métrica oficial NODE21 supera al ganador del Challenge (Behrendt et al., CM = 83.90 %) en +10.6 puntos absolutos.
+      Resultados sobre un fold propio de validación de NODE21, libre del leakage de augmentaciones offline pero no ciego (checkpoint y pesos del ensemble se eligieron en ese mismo fold). No son comparables directamente con el CM = 83.90 % del ganador del Challenge (Behrendt et al.), evaluado en el test oficial oculto.
     </div>
   </div>
 </section>
@@ -565,7 +565,7 @@
         </div>
         <div class="col-span-12 sm:col-span-7">
           <p class="text-ink-600 leading-relaxed">
-            <strong class="font-medium text-ink">Behrendt et al.</strong> (Hamburg University of Technology), autores de la implementación ganadora del NODE21 Challenge publicada en <em class="font-serif italic">Scientific Reports</em> (Nature, 2023). Su código es el punto de referencia auditado y reproducido en este trabajo, y el baseline que el ensemble propuesto supera en +10.6 puntos absolutos en la métrica oficial.
+            <strong class="font-medium text-ink">Behrendt et al.</strong> (Hamburg University of Technology), autores de la implementación ganadora del NODE21 Challenge publicada en <em class="font-serif italic">Scientific Reports</em> (Nature, 2023). Su código es el punto de referencia auditado y reproducido en este trabajo, y la referencia con la que se contrastan los resultados (cifras no comparables directamente: test oficial oculto frente a un fold propio de validación).
           </p>
         </div>
       </div>

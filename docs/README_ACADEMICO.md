@@ -117,7 +117,7 @@ Transfer learning consiste en reutilizar pesos de una red entrenada en un proble
 | COCO | COCO (330K imágenes, 80 clases) | Detección general | Media |
 | **Dominio específico** | **VinDr-CXR (18K radiografías, 14 patologías)** | **Radiología de tórax** | **Alta** |
 
-En nuestros experimentos, el preentrenamiento en VinDr-CXR (dominio radiológico) demostró ser el factor más determinante del rendimiento, ya que el backbone aprende representaciones específicas de estructuras torácicas.
+En nuestros experimentos iniciales el preentrenamiento en VinDr-CXR (dominio radiológico) parecía ser el factor más determinante del rendimiento. Una ablación controlada posterior —split limpio, receta idéntica, tres semillas por condición y un test no usado para elegir época ni umbral— no lo confirma: la diferencia en CM entre VinDr y COCO es de +0,004 (IC 95 % −0,004 a +0,014), indistinguible de cero, e ImageNet no queda por detrás. La afirmación queda retirada.
 
 **Congelación de capas** (*freezing*): Las primeras capas de la red capturan patrones genéricos (bordes, texturas) que son transferibles. Las últimas capas capturan patrones específicos del problema. La estrategia óptima resultó ser congelar las capas 1-3 del ResNet50 y entrenar solo la capa 4 + FPN + cabezas de detección.
 
@@ -433,6 +433,8 @@ FRCNN y YOLOv8 cometen errores diferentes porque tienen arquitecturas fundamenta
 | Nº modelos en ensemble | 2 | 21 (5 arq. × 5 folds) |
 | Arquitecturas | FRCNN + YOLOv8 | FRCNN + RetinaNet + EfficientDet + YOLOv5 × 2 |
 | Inferencia | 81 ms | ~1.2 s |
+
+> **Aviso de comparabilidad.** Las dos columnas **no son comparables**: nuestras cifras proceden de un fold propio de validación, no ciego (el *checkpoint*, el umbral y los pesos del WBF se eligieron en ese mismo fold), mientras que las de Behrendt et al. son del test oficial oculto del reto. **No puede afirmarse que este sistema supere al ganador del NODE21.** La comparación de número de modelos y de latencia sí es válida.
 | Nódulos sintéticos | No | Sí (CT → CXR raycasting) |
 | Cross-validation | 1 fold | 5-fold |
 
@@ -516,11 +518,11 @@ El sistema fue sometido a dos revisiones exhaustivas de código (113 issues enco
 
 1. **El score threshold por defecto es crítico**: Cambiar el threshold de detección de 0.5 a 0.005 mejoró el NODE21 de 0.45 a 0.85 (+40 puntos). La métrica FROC requiere que el modelo reporte predicciones de baja confianza para que el evaluador determine el punto de operación.
 
-2. **El preentrenamiento de dominio importa más que la arquitectura**: FRCNN con pesos VinDr (dominio radiológico) supera a FRCNN con pesos COCO (dominio general), a pesar de usar la misma arquitectura.
+2. **El preentrenamiento de dominio (afirmación retirada)**: en la comparación inicial FRCNN con pesos VinDr superó a FRCNN con pesos COCO, pero esa comparación no equiparaba receta ni *split* y la ablación controlada posterior no la confirma (CM VinDr − COCO = +0,004; IC 95 % −0,004 a +0,014, indistinguible de cero).
 
 3. **Las augmentaciones agresivas dañan la imagen médica**: Mosaic y mixup, que son estándar en detección general, generan radiografías sin sentido anatómico. Solo augmentaciones conservadoras (flip, rotación leve) son apropiadas.
 
-4. **Dos modelos bien combinados superan a 21 modelos mal combinados**: Nuestro ensemble de 2 modelos con WBF supera el ensemble de 21 modelos de Behrendt en CM (+10 puntos), aunque con test sets diferentes.
+4. **Dos modelos alcanzan el nivel de métrica de 21, con una fracción del coste**: nuestro ensemble de 2 modelos con WBF obtiene CM = 94,47 % en un fold propio de validación y 81 ms de inferencia, frente a 21 modelos y ~1,2 s. **Los test sets son distintos y las cifras de CM no son comparables**: lo demostrado es la eficiencia, no la superioridad.
 
 ### 13.2 Metodológicas
 
@@ -542,7 +544,7 @@ El sistema fue sometido a dos revisiones exhaustivas de código (113 issues enco
 
 1. Se ha diseñado, implementado y evaluado un sistema completo de detección de nódulos pulmonares en radiografías de tórax, desde el entrenamiento de modelos de deep learning hasta un prototipo funcional para hospital.
 
-2. El ensemble de Faster R-CNN (preentrenado en VinDr-CXR) y YOLOv8s mediante WBF alcanza un NODE21 Score de 0.9391 y un Competition Metric de 94.47%, superando al ganador oficial del NODE21 Challenge.
+2. El ensemble de Faster R-CNN (preentrenado en VinDr-CXR) y YOLOv8s mediante WBF alcanza un NODE21 Score de 0.9391 y un Competition Metric de 94.47% sobre un fold propio de validación, no ciego. **No es comparable** con el 83,90 % del ganador oficial del NODE21 Challenge, obtenido sobre el test oficial oculto, y por tanto no puede afirmarse que lo supere.
 
 3. Se ha cuantificado un problema de data leakage que inflaba las métricas en +6.7 puntos, contribuyendo a la literatura sobre problemas metodológicos en IA médica.
 

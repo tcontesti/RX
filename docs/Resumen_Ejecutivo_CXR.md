@@ -36,7 +36,7 @@ El proyecto toma como referencia el **trabajo ganador del NODE21 Challenge** (Be
 
 (iii) **Importancia del score threshold**: la modificación del threshold de detección por defecto (0.5 → 0.005) mejoró el NODE21 score de 0.4546 a 0.8544 (+40 puntos), evidenciando un hallazgo metodológico de aplicabilidad general en detección de objetos con métrica FROC.
 
-(iv) **Ensemble eficiente**: con solo **dos modelos** se supera el rendimiento del ensemble de 21 modelos del estado del arte (5 arquitecturas × 5 folds + WBF), reduciendo la latencia de inferencia de ~1.2s a 81ms.
+(iv) **Ensemble eficiente**: con solo **dos modelos** se alcanza un nivel de métrica equiparable al del ensemble de 21 modelos del estado del arte (5 arquitecturas × 5 folds + WBF), reduciendo la latencia de inferencia de ~1.2s a 81ms. **Las cifras no son directamente comparables** (fold propio de validación no ciego frente a test oficial oculto); lo demostrado es la eficiencia.
 
 (v) **Prototipo hospitalario funcional con módulo de validación**, que cierra el ciclo de mejora continua del modelo permitiendo el reentrenamiento con datos validados por radiólogos en activo.
 
@@ -45,7 +45,7 @@ El proyecto toma como referencia el **trabajo ganador del NODE21 Challenge** (Be
 | Métrica | Valor | Comparación |
 |---|---|---|
 | **NODE21 Score** (ensemble WBF) | **0.9391** | Behrendt: ~0.7524 |
-| **Competition Metric (CM)** | **94.47%** | Behrendt: 83.90% (+10 pp) |
+| **Competition Metric (CM)** | **94.47%** | Behrendt: 83.90% — *no comparable* |
 | **AUROC a nivel imagen** | **96.83%** | Behrendt: 86.79% |
 | **Sensibilidad @ 0.25 FP/img** | **87.4%** | mejor individual: 82.1% (+5.3 pp) |
 | **Latencia de inferencia** | **81 ms/imagen** | Behrendt: ~1.2 s |

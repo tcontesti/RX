@@ -617,8 +617,11 @@ NODE21 score de 0.9391 (+2.9 puntos sobre YOLOv8s individual) y una CM del
 94.47\%. Se observan tres grupos de rendimiento claramente diferenciados:
 (1)~modelos con pretraining radiol\'{o}gico + ensemble ($\geq$0.90 NODE21);
 (2)~YOLO26 y RetinaNet con COCO ($\sim$0.74--0.79); y (3)~Faster R-CNN con
-COCO ($\sim$0.63--0.66). El preentrenamiento VinDr-CXR marca la diferencia
-m\'{a}s significativa: +24 puntos de NODE21 para el mismo Faster R-CNN.
+COCO ($\sim$0.63--0.66). En esta tabla el preentrenamiento VinDr-CXR muestra una
+diferencia de +24 puntos de NODE21 para el mismo Faster R-CNN, pero esa
+comparaci\'{o}n no se hizo con receta ni \textit{split} equiparados y no se
+reproduce en una ablaci\'{o}n controlada posterior (CM VinDr $-$ COCO = +0.004,
+IC 95\% $-$0.004 a +0.014).
 
 % ── IV-B. Curvas FROC ────────────────────────────────────────────
 \subsection{Curvas FROC comparativas}
@@ -826,13 +829,12 @@ Inferencia      & $\sim$81\,ms     & $\sim$1.2\,s  \\
 \end{tabular}
 \end{table}
 
-Es importante se\~{n}alar que los conjuntos de test son diferentes
-(validaci\'{o}n local con \texttt{GroupKFold} vs.\ test set oficial del reto),
-por lo que la comparaci\'{o}n es indicativa. No obstante, la diferencia de
-+10.6~pp en CM con un d\'{e}cimo de los modelos y una velocidad 15$\times$
-mayor sugiere que la combinaci\'{o}n de pretraining radiol\'{o}gico + WBF es
-una estrategia altamente efectiva que supera la fuerza bruta de ensembles
-masivos.
+Los conjuntos de test son diferentes (validaci\'{o}n local con
+\texttt{GroupKFold} frente al test oficial del reto), de modo que \textbf{las dos
+cifras no son comparables} y \textbf{no puede afirmarse que este ensemble supere
+al ganador del NODE21}. Lo que s\'{i} se sostiene es que alcanza ese nivel de
+m\'{e}trica con dos modelos en lugar de 21 y con una inferencia 15$\times$
+m\'{a}s r\'{a}pida.
 
 
 % ── IV-H. Rendimiento de inferencia ──────────────────────────────
@@ -1017,19 +1019,20 @@ Esquema Nacional de Seguridad (ENS).
 % ══════════════════════════════════════════════════════════════════
 \section{Discusi\'{o}n}
 
-\textbf{Preentrenamiento radiol\'{o}gico como factor determinante.}
-El resultado m\'{a}s consistente de este trabajo es la superioridad del
-preentrenamiento en dominio radiol\'{o}gico sobre el preentrenamiento
-gen\'{e}rico. Faster R-CNN con pesos VinDr-CXR obtiene +24 puntos de NODE21
-score respecto al mismo modelo con pesos COCO, y +16 puntos sobre RetinaNet
-con COCO. Esta diferencia se amplifica en el r\'{e}gimen cl\'{i}nicamente
-relevante de bajos falsos positivos: a 0.25~FP/imagen, FRCNN VinDr alcanza
-82.1\% de sensibilidad frente al 37.2\% de FRCNN COCO, una mejora de
-$\times$2.2. Esto confirma que la alineaci\'{o}n entre el dominio de
-preentrenamiento y la tarea cl\'{i}nica objetivo es m\'{a}s cr\'{i}tica que la
-elecci\'{o}n de arquitectura, y que el conocimiento visual aprendido sobre 14
-patolog\'{i}as radiol\'{o}gicas transfiere eficazmente a la detecci\'{o}n
-espec\'{i}fica de n\'{o}dulos.
+\textbf{Preentrenamiento radiol\'{o}gico: una ventaja que la ablaci\'{o}n
+controlada no confirma.}
+Una primera comparaci\'{o}n suger\'{i}a una gran ventaja del preentrenamiento en
+dominio radiol\'{o}gico sobre el gen\'{e}rico: Faster R-CNN con pesos VinDr-CXR
+obten\'{i}a +24 puntos de NODE21 score respecto al mismo modelo con pesos COCO y,
+a 0.25~FP/imagen, un 82.1\% de sensibilidad frente al 37.2\% de FRCNN COCO. Esa
+comparaci\'{o}n no equiparaba receta ni \textit{split}. Al repetirla con un
+\textit{split} limpio, receta id\'{e}ntica, tres semillas por condici\'{o}n y un
+test no usado para elegir \'{e}poca ni umbral, la diferencia en CM entre VinDr y
+COCO es de +0.004 (IC 95\% $-$0.004 a +0.014), indistinguible de cero, y el
+preentrenamiento ImageNet no queda por detr\'{a}s. VinDr solo mantiene una mejora
+moderada en sensibilidad a 0.25~FP/imagen (+0.031). \textbf{La afirmaci\'{o}n de
+que el preentrenamiento radiol\'{o}gico es el factor m\'{a}s determinante queda
+retirada.}
 
 \textbf{WBF y complementariedad de detectores.}
 El \'{e}xito del ensemble WBF radica en la complementariedad de sus
@@ -1099,12 +1102,14 @@ conclusiones principales son:
 
 \begin{enumerate}
 \item El ensemble WBF de Faster R-CNN VinDr + YOLOv8s alcanza un NODE21 score de
-0.9391 y CM=94.47\% con \textbf{solo 2 modelos}, superando al ganador NODE21
-(21 modelos, CM=83.90\%) en +10.6~pp de CM y siendo 15$\times$ m\'{a}s
-r\'{a}pido en inferencia.
-\item El preentrenamiento en dominio radiol\'{o}gico (VinDr-CXR) es el factor
-m\'{a}s determinante: +24 puntos NODE21 vs.\ COCO con la misma arquitectura,
-y $\times$2.2 de mejora en sensibilidad a 0.25~FP/imagen.
+0.9391 y CM=94.47\% con \textbf{solo 2 modelos} y una inferencia 15$\times$
+m\'{a}s r\'{a}pida. Esta cifra procede de un fold propio de validaci\'{o}n, no
+ciego, y \textbf{no es comparable} con el CM=83.90\% del ganador del reto,
+obtenido sobre el test oficial oculto.
+\item El preentrenamiento en dominio radiol\'{o}gico (VinDr-CXR) \textbf{no se
+confirma} como factor determinante en la ablaci\'{o}n controlada: CM VinDr $-$
+COCO = +0.004 (IC 95\% $-$0.004 a +0.014). Solo mantiene una mejora moderada en
+sensibilidad a 0.25~FP/imagen (+0.031).
 \item La representaci\'{o}n multicanal (Original + CLAHE) alcanza 98.84\% de
 accuracy en clasificaci\'{o}n con solo 4 falsos negativos, identificando CLAHE
 como el componente clave mediante estudio de ablaci\'{o}n.
